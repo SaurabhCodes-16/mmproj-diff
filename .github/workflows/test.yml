@@ -1,0 +1,19 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: cmake -B build && cmake --build build --config Release --target recorder -j 4
+      - run: python tests/test_faults.py --family smolvlm --type q8_0
+      - run: python tests/test_faults.py --family qwen3vl --flash
