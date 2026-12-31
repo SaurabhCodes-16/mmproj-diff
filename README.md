@@ -38,7 +38,7 @@ python third_party/llama.cpp/convert_hf_to_gguf.py models/SmolVLM-256M-Instruct 
 python mmproj_diff.py models/SmolVLM-256M-Instruct models/smolvlm-q8_0.gguf photo.png
 ```
 
-`--all` prints every step. The exit code is 1 if a step is wrong, so it can run in CI.
+`--all` prints every step. The exit code is 1 if a step or a weight is wrong, so it can run in CI.
 
 ## How it works
 

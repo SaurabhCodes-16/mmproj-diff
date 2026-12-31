@@ -448,7 +448,7 @@ def main() -> int:
     bad = first_bad(rows, a.limit)
     if bad:
         print(f"\nFirst bad step: {bad.step} (tile {bad.tile})")
-    return 1 if bad else 0
+    return 1 if bad or like.wrong_weights else 0
 
 
 if __name__ == "__main__":
